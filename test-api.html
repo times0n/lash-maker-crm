@@ -1,0 +1,16 @@
+const body = JSON.stringify({ login: "admin", password: "admin" });
+
+fetch('http://localhost:5500/api/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: body
+})
+.then(r => r.json())
+.then(data => {
+  console.log('Success:', data);
+  document.body.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+})
+.catch(e => {
+  console.error('Error:', e);
+  document.body.innerHTML = '<p>Error: ' + e + '</p>';
+});
